@@ -1,6 +1,4 @@
 
-
-
 name: Build RayyannX Gaming Controls APK
 
 on:
@@ -27,19 +25,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Check source ZIP
-        run: |
-          ls -la
-          test -f RayyannX_Gaming_Controls_Source-1.zip
-
       - name: Extract Android source
         run: |
           mkdir android-project
           unzip -o RayyannX_Gaming_Controls_Source-1.zip -d android-project
 
-      - name: Locate Gradle project
+      - name: Fix missing Android Build import
         run: |
-          find android-project -name settings.gradle -o -name settings.gradle.kts
+          sed -i '/^package .*;/a import android.os.Build;' android-project/app/src/main/java/com/rayyannx/gamingcontrols/OverlayService.java
 
       - name: Build APK
         run: gradle -p android-project assembleDebug
