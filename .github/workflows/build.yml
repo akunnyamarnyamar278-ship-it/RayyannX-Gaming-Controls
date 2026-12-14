@@ -1,5 +1,6 @@
 
 
+
 name: Build RayyannX Gaming Controls APK
 
 on:
@@ -29,14 +30,14 @@ jobs:
       - name: Check source ZIP
         run: |
           ls -la
-          test -f RayyannX_Gaming_Controls_Source.zip
+          test -f RayyannX_Gaming_Controls_Source-1.zip
 
       - name: Extract Android source
         run: |
           mkdir android-project
-          unzip -o RayyannX_Gaming_Controls_Source.zip -d android-project
+          unzip -o RayyannX_Gaming_Controls_Source-1.zip -d android-project
 
-      - name: Check Gradle files
+      - name: Locate Gradle project
         run: |
           find android-project -name settings.gradle -o -name settings.gradle.kts
 
@@ -48,3 +49,4 @@ jobs:
         with:
           name: RayyannX-Gaming-Controls
           path: android-project/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
